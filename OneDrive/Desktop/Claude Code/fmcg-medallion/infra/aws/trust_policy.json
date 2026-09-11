@@ -1,0 +1,26 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DatabricksUnityCatalog",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::414351767826:root"
+      },
+      "Action": "sts:AssumeRole",
+      "Condition": {
+        "StringEquals": {
+          "sts:ExternalId": "<YOUR_DATABRICKS_ACCOUNT_ID>"
+        }
+      }
+    },
+    {
+      "Sid": "SelfAssume",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::<YOUR_AWS_ACCOUNT_ID>:role/databricks-fmcg-s3-access"
+      },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}
